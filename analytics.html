@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #010101 0%, #1e293b 100%) !important;
+            background-attachment: fixed !important;
+            color: white !important; 
+        }
+        
+        /* Layout for the individual student metric blocks */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            width: 85%;
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+        }
+
+        .metric-card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #10b981; /* Emerald green accent highlight */
+            text-align: left;
+        }
+
+        .metric-card h4 {
+            margin: 0 0 8px 0;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+
+        .metric-card .score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #10b981;
+            margin: 0;
+        }
+
+        .metric-card .status-bar {
+            background-color: #0f172a;
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .metric-card .progress {
+            background-color: #4361ee;
+            height: 100%;
+            border-radius: 3px;
+            width: 0%; /* Initial width before JS populates it */
+            transition: width 0.3s ease; /* Adds a smooth animation when loading */
+        }
+    </style>
+</head>
+
+<body>
+    <h2>System Performance</h2>
+    <h1 style="color: white !important;">Analytics Dashboard</h1>
+
+    <div style="margin-bottom: 35px;">
+        <a href="/">Home</a> |
+        <a href="/students">Students</a> |
+        <a href="/faculty">Faculty</a> |
+        <a href="/exams">Exams</a> |
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <div class="analytics-grid" style="margin-bottom: 40px;">
+        <div class="metric-card" style="border-left-color: #4361ee;">
+            <h4>Total Registered Students</h4>
+            <p class="score" style="color: #4361ee;">{{ students_count }}</p>
+        </div>
+        <div class="metric-card" style="border-left-color: #3b82f6;">
+            <h4>Total Active Faculty</h4>
+            <p class="score" style="color: #3b82f6;">{{ faculty_count }}</p>
+        </div>
+    </div>
+
+    <h2 style="margin-bottom: 20px;">Student Marks Overview (Individual Breakdowns)</h2>
+
+    <div class="analytics-grid">
+        {% for name, marks in student_marks %}
+        <div class="metric-card">
+            <h4>{{ name }}</h4>
+            <p class="score">{{ marks }} <span style="font-size: 14px; color: #94a3b8;">/ 100</span></p>
+            <div class="status-bar">
+                <div class="progress" data-percentage="{{ marks }}"></div>
+            </div>
+        </div>
+        {% else %}
+        <p style="color: #94a3b8; grid-column: 1 / -1;">No student performance data loaded yet.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.progress').forEach(function(bar) {
+                var percentage = bar.getAttribute('data-percentage');
+                bar.style.width = percentage + '%';
+            });
+        });
+    </script>
+</body>
+</html>

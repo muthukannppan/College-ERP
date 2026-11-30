@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #010101 0%, #1e293b 100%) !important;
+            background-attachment: fixed !important;
+            color: white !important; 
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Students List</h2>
+    <h1 style="color: white !important;">Student ERP Dashboard</h1>
+
+    <div style="margin-bottom: 25px;">
+        <a href="/">Home</a> |
+        <a href="/students">Students</a> |
+        <a href="/faculty">Faculty</a> |
+        <a href="/exams">Exams</a> |
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <div class="form-container" style="margin-bottom: 30px;">
+        <h3 style="color: #4361ee; margin-top: 0;">Register New Student</h3>
+        <form action="/add-student" method="POST">
+            <input type="number" name="student_id" placeholder="Student ID" required>
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="dept" placeholder="Department" required>
+            <input type="number" name="semester" placeholder="Semester" min="1" max="8" required>
+            <input type="number" step="0.01" name="attendance" placeholder="Attendance %" min="0" max="100" required> 
+            <input type="number" step="0.01" name="cgpa" placeholder="CGPA (out of 10)" min="0" max="10" required> 
+            <button type="submit">Add Student Record</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Semester</th>
+                <th>Attendance</th>
+                <th>CGPA</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s[0] }}</td> <td>{{ s[1] }}</td> <td>{{ s[2] }}</td> <td>{{ s[3] }}</td> <td>{{ s[4] }}%</td><td>{{ s[5] }}</td> <td>
+                    <a href="/delete-student/{{ s[0] }}" 
+                       class="btn-delete" 
+                       onclick="return confirm('Are you sure you want to delete this student record?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

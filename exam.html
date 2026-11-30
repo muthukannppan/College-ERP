@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #010101 0%, #1e293b 100%) !important;
+            background-attachment: fixed !important;
+            color: white !important; 
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Exam List</h2>
+    <h1 style="color: white !important;">Student ERP Dashboard</h1>
+
+    <div>
+        <a href="/">Home</a> |
+        <a href="/students">Students</a> |
+        <a href="/faculty">Faculty</a> |
+        <a href="/exams">Exams</a> |
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <!-- Cleaned HTML Table Structure -->
+    <table>
+        <thead>
+            <tr>
+                <th> ID</th>
+                <th>Student ID</th>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in exams %}
+            <tr>
+                <td>{{ e[0] }}</td>
+                <td>{{ e[1] }}</td>
+                <td>{{ e[2] }}</td>
+                <td>{{ e[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

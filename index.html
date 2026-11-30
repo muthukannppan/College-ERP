@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+    <style>
+    body {
+        /* Premium light-mode glass tint background */
+        background: linear-gradient(135deg, black 0%, #e2e8f0 100%) !important;
+        background-attachment: fixed !important;
+        
+    }
+    
+    h1 {
+        color: #ffffff !important; /* Dark bold header text */
+        text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+</style>
+</head>
+</head>
+
+<body>
+
+<h1 style="color: white !important;">Student ERP Dashboard</h1>
+
+<div class="menu">
+    <div class="card"><a href="/students">👨‍🎓 Students</a></div>
+    <div class="card"><a href="/faculty">👨‍🏫 Faculty</a></div>
+    <div class="card"><a href="/exams">📝 Exams</a></div>
+    <div class="card"><a href="/analytics">📝 Analytics</a></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   1. Core Layout Styles
+   ========================================================================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #ffffff;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   2. Navigation Menu Link Buttons (Matches your screenshot)
+   ========================================================================== */
+div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 40px 0;
+}
+
+/* Hides the old vertical spacer bar text | since we are using gap */
+div::text {
+    display: none;
+}
+
+div a {
+    text-decoration: none;
+    color: white !important;
+    background-color: #3b82f6; /* Vibrant Blue background */
+    padding: 10px 24px;
+    border-radius: 20px;       /* Smooth pill-shaped edges */
+    font-weight: 500;
+    font-size: 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+div a:hover {
+    background-color: #2563eb; /* Slightly darker rich blue on hover */
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. Modern ERP Data Table Styles
+   ========================================================================== */
+table {
+    width: 85%;
+    max-width: 1000px;
+    margin: 0 auto 50px auto;
+    border-collapse: collapse;  /* Strips out double-lined old gridlines */
+    background-color: #1e293b;  /* Elegant dark charcoal container tint */
+    border-radius: 10px;
+    overflow: hidden;           /* Keeps the outer rounded corners clean */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Table Header Row */
+th {
+    background-color: #4361ee;  /* Sharp branding accent blue */
+    color: #ffffff;
+    font-weight: 600;
+    padding: 16px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid #2563eb;
+}
+
+/* Table Body Data Cells */
+td {
+    padding: 14px 16px;
+    color: #e2e8f0;             /* Crisp light grey typography */
+    border-bottom: 1px solid #334155; /* Soft dark slate rows dividers */
+    text-align: left;
+    font-size: 15px;
+}
+
+/* Alternating Row Tinting for high readability */
+tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Subtle Hover Effect to follow your mouse track */
+tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.12);
+    transition: background-color 0.15s ease;
+}
